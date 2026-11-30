@@ -35,8 +35,13 @@ public class SistemaTextil {
     // Se llama una vez al iniciar el programa (desde frmLogin)
     public static void cargarDatosIniciales() {
         if (!datosCargados) {
-            cargarPedidosDeEjemplo();
             datosCargados = true;
+            try {
+                cargarPedidosDeEjemplo();
+            } catch (RuntimeException e) {
+                // Mientras las clases y gestiones no estén completas, los pedidos de ejemplo no se pueden crear
+                System.out.println("[Datos iniciales] Pedidos de ejemplo pendientes: completa las clases y gestiones (" + e + ")");
+            }
         }
     }
 

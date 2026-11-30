@@ -10,11 +10,11 @@ import clases.inventario.Tela;
  * La factura recorre el arreglo de ítems y llama a sus métodos sin saber de qué tipo son (polimorfismo).
  */
 public abstract class ItemPedido implements Calculable {
-
-    protected int cantidad;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   # cantidad : int
 
     public ItemPedido(int cantidad) {
-        this.cantidad = cantidad;
+        // TODO: inicializar los atributos
     }
 
     public abstract String getTipoItem();          // Prenda, Servicio o Paquete
@@ -31,36 +31,27 @@ public abstract class ItemPedido implements Calculable {
     public abstract boolean incluyeLogo();
 
     public int getTotalPrendas() {
-        int total = 0;
-        DetallePrenda[] prendas = getPrendas();
-        for (int i = 0; i < prendas.length; i++) {
-            total += prendas[i].getCantidad();
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     // Metros netos (sin merma) de una tela que necesita este ítem
     public double getMetrosTela(Tela tela) {
-        double metros = 0;
-        DetallePrenda[] prendas = getPrendas();
-        for (int i = 0; i < prendas.length; i++) {
-            if (prendas[i].getTela() == tela) {
-                metros += prendas[i].getModelo().getConsumo(prendas[i].getTalla()) * prendas[i].getCantidad();
-            }
-        }
-        return metros;
+        // TODO: implementar
+        return 0;
     }
 
     // Cantidad de un insumo que necesita este ítem
     public double getCantidadInsumo(Insumo insumo) {
-        double total = 0;
-        DetallePrenda[] prendas = getPrendas();
-        for (int i = 0; i < prendas.length; i++) {
-            total += prendas[i].getModelo().getCantidadInsumo(insumo) * prendas[i].getCantidad();
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
-    public int getCantidad() { return cantidad; }
-    public void setCantidad(int cantidad) { this.cantidad = cantidad; }
+    public int getCantidad() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setCantidad(int cantidad) {
+        // TODO: implementar
+    }
 }

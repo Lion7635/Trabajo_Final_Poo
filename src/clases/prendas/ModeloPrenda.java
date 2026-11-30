@@ -9,31 +9,21 @@ import clases.inventario.Insumo;
 public abstract class ModeloPrenda {
 
     public static final String[] TALLAS = {"S", "M", "L", "XL"};
-
-    private String codigo;
-    private String nombre;
-    private String tipoTela;            // tela principal (tipo); el color se elige en el pedido
-    private double[] consumoPorTalla;   // metros de tela por prenda: S, M, L, XL
-    private int tiempoConfeccion;       // minutos por prenda
-    private double precioVenta;
-    private double costoCostura;        // mano de obra por prenda
-    private boolean activo;             // true = Activo, false = Descontinuado
-
-    private InsumoRequerido[] insumos;  // arreglo de insumos que usa cada prenda
-    private int totalInsumos;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - codigo : String
+    //   - nombre : String
+    //   - tipoTela : String
+    //   - consumoPorTalla : double[]
+    //   - tiempoConfeccion : int
+    //   - precioVenta : double
+    //   - costoCostura : double
+    //   - activo : boolean
+    //   - insumos : InsumoRequerido[]
+    //   - totalInsumos : int
 
     public ModeloPrenda(String codigo, String nombre, String tipoTela, double[] consumoPorTalla,
             int tiempoConfeccion, double precioVenta, double costoCostura, boolean activo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.tipoTela = tipoTela;
-        this.consumoPorTalla = consumoPorTalla;
-        this.tiempoConfeccion = tiempoConfeccion;
-        this.precioVenta = precioVenta;
-        this.costoCostura = costoCostura;
-        this.activo = activo;
-        this.insumos = new InsumoRequerido[10];
-        this.totalInsumos = 0;
+        // TODO: inicializar los atributos
     }
 
     public abstract String getTipo();
@@ -47,116 +37,128 @@ public abstract class ModeloPrenda {
 
     // Parte común del costo: tela + costura (lo usan las subclases con super)
     protected double calcularCostoTelaYCostura(String talla, double costoMetroTela) {
-        return getConsumo(talla) * costoMetroTela + costoCostura;
+        // TODO: implementar
+        return 0;
     }
 
     // Costo de los insumos (botones, hilos, etiquetas...) de una prenda
     public double calcularCostoInsumos() {
-        double costo = 0;
-        for (int i = 0; i < totalInsumos; i++) {
-            costo += insumos[i].getCantidadPorPrenda() * insumos[i].getInsumo().getCostoUnitario();
-        }
-        return costo;
+        // TODO: implementar
+        return 0;
     }
 
     public static int indiceTalla(String talla) {
-        for (int i = 0; i < TALLAS.length; i++) {
-            if (TALLAS[i].equalsIgnoreCase(talla)) {
-                return i;
-            }
-        }
-        return -1;
+        // TODO: implementar
+        return 0;
     }
 
     public double getConsumo(String talla) {
-        int i = indiceTalla(talla);
-        if (i == -1) {
-            return 0;
-        }
-        return consumoPorTalla[i];
+        // TODO: implementar
+        return 0;
     }
 
     // ---- Insumos requeridos (arreglo de objetos) ----
     public boolean agregarInsumo(Insumo insumo, double cantidadPorPrenda) {
-        for (int i = 0; i < totalInsumos; i++) {
-            if (insumos[i].getInsumo().getCodigo().equalsIgnoreCase(insumo.getCodigo())) {
-                insumos[i].setCantidadPorPrenda(cantidadPorPrenda);  // si ya está, se actualiza
-                return true;
-            }
-        }
-        if (totalInsumos == insumos.length) {
-            return false;
-        }
-        insumos[totalInsumos] = new InsumoRequerido(insumo, cantidadPorPrenda);
-        totalInsumos++;
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     public boolean quitarInsumo(String codigoInsumo) {
-        for (int i = 0; i < totalInsumos; i++) {
-            if (insumos[i].getInsumo().getCodigo().equalsIgnoreCase(codigoInsumo)) {
-                for (int j = i; j < totalInsumos - 1; j++) {
-                    insumos[j] = insumos[j + 1];
-                }
-                insumos[totalInsumos - 1] = null;
-                totalInsumos--;
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     public double getCantidadInsumo(Insumo insumo) {
-        for (int i = 0; i < totalInsumos; i++) {
-            if (insumos[i].getInsumo() == insumo) {
-                return insumos[i].getCantidadPorPrenda();
-            }
-        }
+        // TODO: implementar
         return 0;
     }
 
     public void limpiarInsumos() {
-        for (int i = 0; i < totalInsumos; i++) {
-            insumos[i] = null;
-        }
-        totalInsumos = 0;
+        // TODO: implementar
     }
 
     public boolean usaInsumo(Insumo insumo) {
-        return getCantidadInsumo(insumo) > 0;
+        // TODO: implementar
+        return false;
     }
 
     public void copiarInsumosDe(ModeloPrenda otro) {
-        for (int i = 0; i < otro.getTotalInsumos(); i++) {
-            agregarInsumo(otro.getInsumos()[i].getInsumo(), otro.getInsumos()[i].getCantidadPorPrenda());
-        }
+        // TODO: implementar
     }
 
     public String getEstado() {
-        return activo ? "Activo" : "Descontinuado";
+        // TODO: implementar
+        return "";
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public String getTipoTela() { return tipoTela; }
-    public void setTipoTela(String tipoTela) { this.tipoTela = tipoTela; }
-    public double[] getConsumoPorTalla() { return consumoPorTalla; }
-    public void setConsumoPorTalla(double[] consumoPorTalla) { this.consumoPorTalla = consumoPorTalla; }
-    public int getTiempoConfeccion() { return tiempoConfeccion; }
-    public void setTiempoConfeccion(int tiempoConfeccion) { this.tiempoConfeccion = tiempoConfeccion; }
-    public double getPrecioVenta() { return precioVenta; }
-    public void setPrecioVenta(double precioVenta) { this.precioVenta = precioVenta; }
-    public double getCostoCostura() { return costoCostura; }
-    public void setCostoCostura(double costoCostura) { this.costoCostura = costoCostura; }
-    public boolean isActivo() { return activo; }
-    public void setActivo(boolean activo) { this.activo = activo; }
-    public InsumoRequerido[] getInsumos() { return insumos; }
-    public int getTotalInsumos() { return totalInsumos; }
+    public String getCodigo() {
+        // TODO: implementar
+        return "";
+    }
+    public void setCodigo(String codigo) {
+        // TODO: implementar
+    }
+    public String getNombre() {
+        // TODO: implementar
+        return "";
+    }
+    public void setNombre(String nombre) {
+        // TODO: implementar
+    }
+    public String getTipoTela() {
+        // TODO: implementar
+        return "";
+    }
+    public void setTipoTela(String tipoTela) {
+        // TODO: implementar
+    }
+    public double[] getConsumoPorTalla() {
+        // TODO: implementar
+        return new double[0];
+    }
+    public void setConsumoPorTalla(double[] consumoPorTalla) {
+        // TODO: implementar
+    }
+    public int getTiempoConfeccion() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setTiempoConfeccion(int tiempoConfeccion) {
+        // TODO: implementar
+    }
+    public double getPrecioVenta() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setPrecioVenta(double precioVenta) {
+        // TODO: implementar
+    }
+    public double getCostoCostura() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setCostoCostura(double costoCostura) {
+        // TODO: implementar
+    }
+    public boolean isActivo() {
+        // TODO: implementar
+        return false;
+    }
+    public void setActivo(boolean activo) {
+        // TODO: implementar
+    }
+    public InsumoRequerido[] getInsumos() {
+        // TODO: implementar
+        return new InsumoRequerido[0];
+    }
+    public int getTotalInsumos() {
+        // TODO: implementar
+        return 0;
+    }
 
     @Override
     public String toString() {
-        return codigo + " - " + nombre + " (" + getTipo() + ")";
+        // TODO: implementar
+        return "";
     }
 }

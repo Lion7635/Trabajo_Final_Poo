@@ -7,62 +7,79 @@ import clases.prendas.ModeloPrenda;
  * Línea de pedido por modelo, color (tela) y talla.
  */
 public class DetallePrenda extends ItemPedido {
-
-    private ModeloPrenda modelo;
-    private Tela tela;      // tela del tipo del modelo en el color elegido
-    private String talla;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - modelo : ModeloPrenda
+    //   - tela : Tela
+    //   - talla : String
 
     public DetallePrenda(ModeloPrenda modelo, Tela tela, String talla, int cantidad) {
-        super(cantidad);
-        this.modelo = modelo;
-        this.tela = tela;
-        this.talla = talla;
+        super(cantidad);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     @Override
     public String getTipoItem() {
-        return "Prenda";
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public String getDescripcion() {
-        return modelo.getNombre() + " - " + tela.getColor() + " - Talla " + talla;
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public double getPrecioUnitario() {
-        return modelo.getPrecioVenta();
+        // TODO: implementar
+        return 0;
     }
 
     @Override
     public double calcularSubtotal() {
-        return modelo.getPrecioVenta() * cantidad;
+        // TODO: implementar
+        return 0;
     }
 
     // Usa el método polimórfico del modelo (Polo, Jean o Casaca)
     @Override
     public double calcularCosto() {
-        return modelo.calcularCostoProduccion(talla, tela.getCostoMetro()) * cantidad;
+        // TODO: implementar
+        return 0;
     }
 
     @Override
     public DetallePrenda[] getPrendas() {
-        DetallePrenda[] prendas = {this};
-        return prendas;
+        // TODO: implementar
+        return new DetallePrenda[0];
     }
 
     @Override
     public boolean requiereAcabado() {
+        // TODO: implementar
         return false;
     }
 
     @Override
     public boolean incluyeLogo() {
+        // TODO: implementar
         return false;
     }
 
-    public ModeloPrenda getModelo() { return modelo; }
-    public Tela getTela() { return tela; }
-    public String getTalla() { return talla; }
-    public String getColor() { return tela.getColor(); }
+    public ModeloPrenda getModelo() {
+        // TODO: implementar
+        return null;
+    }
+    public Tela getTela() {
+        // TODO: implementar
+        return null;
+    }
+    public String getTalla() {
+        // TODO: implementar
+        return "";
+    }
+    public String getColor() {
+        // TODO: implementar
+        return "";
+    }
 }

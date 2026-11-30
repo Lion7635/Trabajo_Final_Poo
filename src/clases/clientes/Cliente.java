@@ -7,16 +7,14 @@ import clases.personas.Persona;
  * El descuento se calcula de forma polimórfica según el tipo de cliente.
  */
 public abstract class Cliente extends Persona {
-
-    private String telefono;
-    private String correo;
-    private String direccion;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - telefono : String
+    //   - correo : String
+    //   - direccion : String
 
     public Cliente(String documento, String nombres, String telefono, String correo, String direccion) {
-        super(documento, nombres);
-        this.telefono = telefono;
-        this.correo = correo;
-        this.direccion = direccion;
+        super(documento, nombres);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     public abstract String getTipo();
@@ -33,23 +31,41 @@ public abstract class Cliente extends Persona {
     public abstract String getBeneficio();
 
     public boolean tieneRuc() {
-        return documento.length() == 11;
+        // TODO: implementar
+        return false;
     }
 
     @Override
     public String getNombreCompleto() {
-        return nombres;
+        // TODO: implementar
+        return "";
     }
 
-    public String getTelefono() { return telefono; }
-    public void setTelefono(String telefono) { this.telefono = telefono; }
-    public String getCorreo() { return correo; }
-    public void setCorreo(String correo) { this.correo = correo; }
-    public String getDireccion() { return direccion; }
-    public void setDireccion(String direccion) { this.direccion = direccion; }
+    public String getTelefono() {
+        // TODO: implementar
+        return "";
+    }
+    public void setTelefono(String telefono) {
+        // TODO: implementar
+    }
+    public String getCorreo() {
+        // TODO: implementar
+        return "";
+    }
+    public void setCorreo(String correo) {
+        // TODO: implementar
+    }
+    public String getDireccion() {
+        // TODO: implementar
+        return "";
+    }
+    public void setDireccion(String direccion) {
+        // TODO: implementar
+    }
 
     @Override
     public String toString() {
-        return documento + " - " + nombres;
+        // TODO: implementar
+        return "";
     }
 }

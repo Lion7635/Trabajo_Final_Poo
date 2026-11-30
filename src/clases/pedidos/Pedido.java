@@ -33,244 +33,265 @@ public class Pedido {
     public static final double IGV = 0.18;
     public static final double MERMA = 0.05;
     public static final double PORCENTAJE_ADELANTO = 0.50;
-
-    private int numero;
-    private LocalDate fechaRegistro;
-    private LocalDate fechaEntrega;      // solicitada por el cliente
-    private Cliente cliente;
-    private EjecutivoVentas ejecutivo;   // quien vendió el pedido
-    private JefeProduccion jefeProduccion; // quien registró el corte
-
-    private ItemPedido[] items;
-    private int totalItems;
-
-    private String estado;
-    private HistorialEstado[] historial;
-    private int totalHistorial;
-
-    private double adelanto;
-    private String situacionAdelanto;     // Pagado, Devuelto o Retenido
-    private int[] defectuososPorTalla;    // acumulado del control de calidad (S, M, L, XL)
-    private double metrosConsumidos;      // se registra al cortar (incluye merma)
-    private double metrosMerma;
-    private LocalDate fechaDespacho;
-    private Comprobante comprobante;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - numero : int
+    //   - fechaRegistro : LocalDate
+    //   - fechaEntrega : LocalDate
+    //   - cliente : Cliente
+    //   - ejecutivo : EjecutivoVentas
+    //   - jefeProduccion : JefeProduccion
+    //   - items : ItemPedido[]
+    //   - totalItems : int
+    //   - estado : String
+    //   - historial : HistorialEstado[]
+    //   - totalHistorial : int
+    //   - adelanto : double
+    //   - situacionAdelanto : String
+    //   - defectuososPorTalla : int[]
+    //   - metrosConsumidos : double
+    //   - metrosMerma : double
+    //   - fechaDespacho : LocalDate
+    //   - comprobante : Comprobante
 
     public Pedido(Cliente cliente, EjecutivoVentas ejecutivo, LocalDate fechaRegistro, LocalDate fechaEntrega) {
-        this.cliente = cliente;
-        this.ejecutivo = ejecutivo;
-        this.fechaRegistro = fechaRegistro;
-        this.fechaEntrega = fechaEntrega;
-        this.items = new ItemPedido[30];
-        this.totalItems = 0;
-        this.historial = new HistorialEstado[60];
-        this.totalHistorial = 0;
-        this.estado = "Nuevo";
-        this.situacionAdelanto = "Sin adelanto";
-        this.defectuososPorTalla = new int[4];
+        // TODO: inicializar los atributos
     }
 
     // ---------- Ítems (arreglo de objetos) ----------
     public boolean agregarItem(ItemPedido item) {
-        if (totalItems == items.length) {
-            return false;
-        }
-        items[totalItems] = item;
-        totalItems++;
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     public boolean quitarItem(int posicion) {
-        if (posicion < 0 || posicion >= totalItems) {
-            return false;
-        }
-        for (int j = posicion; j < totalItems - 1; j++) {
-            items[j] = items[j + 1];
-        }
-        items[totalItems - 1] = null;
-        totalItems--;
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     // ---------- Cantidades ----------
     public int getTotalPrendas() {
-        int total = 0;
-        for (int i = 0; i < totalItems; i++) {
-            total += items[i].getTotalPrendas();
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     public double getMetrosNetos(Tela tela) {
-        double metros = 0;
-        for (int i = 0; i < totalItems; i++) {
-            metros += items[i].getMetrosTela(tela);
-        }
-        return metros;
+        // TODO: implementar
+        return 0;
     }
 
     // Consumo por talla x cantidad, más 5% de merma
     public double getMetrosConMerma(Tela tela) {
-        return getMetrosNetos(tela) * (1 + MERMA);
+        // TODO: implementar
+        return 0;
     }
 
     public double getCantidadInsumo(Insumo insumo) {
-        double total = 0;
-        for (int i = 0; i < totalItems; i++) {
-            total += items[i].getCantidadInsumo(insumo);
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     public boolean requiereAcabado() {
-        for (int i = 0; i < totalItems; i++) {
-            if (items[i].requiereAcabado()) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     public boolean incluyeLogo() {
-        for (int i = 0; i < totalItems; i++) {
-            if (items[i].incluyeLogo()) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     // ---------- Montos (RF07) ----------
     // Suma los subtotales de los ítems de un tipo: "Prenda", "Servicio" o "Paquete"
     public double getSubtotalPorTipo(String tipoItem) {
-        double total = 0;
-        for (int i = 0; i < totalItems; i++) {
-            if (items[i].getTipoItem().equals(tipoItem)) {
-                total += items[i].calcularSubtotal();
-            }
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     // Descuento polimórfico según el tipo de cliente (solo sobre prendas sueltas)
     public double calcularDescuento() {
-        return cliente.calcularDescuento(getSubtotalPorTipo("Prenda"), getTotalPrendas(), incluyeLogo());
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularSubtotal() {
-        return getSubtotalPorTipo("Prenda") - calcularDescuento()
-                + getSubtotalPorTipo("Servicio") + getSubtotalPorTipo("Paquete");
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularIgv() {
-        return calcularSubtotal() * IGV;
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularTotal() {
-        return calcularSubtotal() + calcularIgv();
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularAdelantoRequerido() {
-        return calcularTotal() * PORCENTAJE_ADELANTO;
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularSaldo() {
-        return calcularTotal() - adelanto;
+        // TODO: implementar
+        return 0;
     }
 
     public double calcularCostoProduccion() {
-        double costo = 0;
-        for (int i = 0; i < totalItems; i++) {
-            costo += items[i].calcularCosto();
-        }
-        return costo;
+        // TODO: implementar
+        return 0;
     }
 
     // ---------- Estados (RF06) ----------
     public void cambiarEstado(String nuevoEstado, String usuario, String observacion, LocalDate fecha) {
-        if (totalHistorial < historial.length) {
-            LocalDateTime fechaHora = fecha.atTime(LocalTime.now().withNano(0));
-            historial[totalHistorial] = new HistorialEstado(fechaHora, estado, nuevoEstado, usuario, observacion);
-            totalHistorial++;
-        }
-        estado = nuevoEstado;
+        // TODO: implementar
     }
 
     // Prendas a fabricar de una talla (0=S, 1=M, 2=L, 3=XL)
     public int getPrendasPorTalla(int indiceTalla) {
-        int total = 0;
-        for (int i = 0; i < totalItems; i++) {
-            DetallePrenda[] prendas = items[i].getPrendas();
-            for (int j = 0; j < prendas.length; j++) {
-                if (ModeloPrenda.indiceTalla(prendas[j].getTalla()) == indiceTalla) {
-                    total += prendas[j].getCantidad();
-                }
-            }
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     public boolean estaFinalizado() {
-        return estado.equals(ENTREGADO) || estado.equals(CANCELADO);
+        // TODO: implementar
+        return false;
     }
 
     // Ya se descontó la tela del inventario
     public boolean yaFueCortado() {
-        return estado.equals(EN_CORTE) || estado.equals(EN_CONFECCION) || estado.equals(EN_ACABADO)
-                || estado.equals(LISTO_DESPACHO) || estado.equals(ENTREGADO) || metrosConsumidos > 0;
+        // TODO: implementar
+        return false;
     }
 
     public void registrarDefectuosos(int[] defectuosos) {
-        for (int i = 0; i < defectuososPorTalla.length; i++) {
-            defectuososPorTalla[i] += defectuosos[i];
-        }
+        // TODO: implementar
     }
 
     public int getTotalDefectuosos() {
-        int total = 0;
-        for (int i = 0; i < defectuososPorTalla.length; i++) {
-            total += defectuososPorTalla[i];
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     public boolean fueEntregadoATiempo() {
-        return estado.equals(ENTREGADO) && fechaDespacho != null && !fechaDespacho.isAfter(fechaEntrega);
+        // TODO: implementar
+        return false;
     }
 
-    public int getNumero() { return numero; }
-    public void setNumero(int numero) { this.numero = numero; }
-    public String getNumeroTexto() { return String.format("PED-%04d", numero); }
-    public LocalDate getFechaRegistro() { return fechaRegistro; }
-    public void setFechaRegistro(LocalDate fechaRegistro) { this.fechaRegistro = fechaRegistro; }
-    public LocalDate getFechaEntrega() { return fechaEntrega; }
-    public void setFechaEntrega(LocalDate fechaEntrega) { this.fechaEntrega = fechaEntrega; }
-    public Cliente getCliente() { return cliente; }
-    public void setCliente(Cliente cliente) { this.cliente = cliente; }
-    public EjecutivoVentas getEjecutivo() { return ejecutivo; }
-    public JefeProduccion getJefeProduccion() { return jefeProduccion; }
-    public void setJefeProduccion(JefeProduccion jefeProduccion) { this.jefeProduccion = jefeProduccion; }
-    public ItemPedido[] getItems() { return items; }
-    public int getTotalItems() { return totalItems; }
-    public String getEstado() { return estado; }
-    public HistorialEstado[] getHistorial() { return historial; }
-    public int getTotalHistorial() { return totalHistorial; }
-    public double getAdelanto() { return adelanto; }
-    public void setAdelanto(double adelanto) { this.adelanto = adelanto; }
-    public String getSituacionAdelanto() { return situacionAdelanto; }
-    public void setSituacionAdelanto(String situacionAdelanto) { this.situacionAdelanto = situacionAdelanto; }
-    public int[] getDefectuososPorTalla() { return defectuososPorTalla; }
-    public double getMetrosConsumidos() { return metrosConsumidos; }
-    public void setMetrosConsumidos(double metrosConsumidos) { this.metrosConsumidos = metrosConsumidos; }
-    public double getMetrosMerma() { return metrosMerma; }
-    public void setMetrosMerma(double metrosMerma) { this.metrosMerma = metrosMerma; }
-    public LocalDate getFechaDespacho() { return fechaDespacho; }
-    public void setFechaDespacho(LocalDate fechaDespacho) { this.fechaDespacho = fechaDespacho; }
-    public Comprobante getComprobante() { return comprobante; }
-    public void setComprobante(Comprobante comprobante) { this.comprobante = comprobante; }
+    public int getNumero() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setNumero(int numero) {
+        // TODO: implementar
+    }
+    public String getNumeroTexto() {
+        // TODO: implementar
+        return "";
+    }
+    public LocalDate getFechaRegistro() {
+        // TODO: implementar
+        return null;
+    }
+    public void setFechaRegistro(LocalDate fechaRegistro) {
+        // TODO: implementar
+    }
+    public LocalDate getFechaEntrega() {
+        // TODO: implementar
+        return null;
+    }
+    public void setFechaEntrega(LocalDate fechaEntrega) {
+        // TODO: implementar
+    }
+    public Cliente getCliente() {
+        // TODO: implementar
+        return null;
+    }
+    public void setCliente(Cliente cliente) {
+        // TODO: implementar
+    }
+    public EjecutivoVentas getEjecutivo() {
+        // TODO: implementar
+        return null;
+    }
+    public JefeProduccion getJefeProduccion() {
+        // TODO: implementar
+        return null;
+    }
+    public void setJefeProduccion(JefeProduccion jefeProduccion) {
+        // TODO: implementar
+    }
+    public ItemPedido[] getItems() {
+        // TODO: implementar
+        return new ItemPedido[0];
+    }
+    public int getTotalItems() {
+        // TODO: implementar
+        return 0;
+    }
+    public String getEstado() {
+        // TODO: implementar
+        return "";
+    }
+    public HistorialEstado[] getHistorial() {
+        // TODO: implementar
+        return new HistorialEstado[0];
+    }
+    public int getTotalHistorial() {
+        // TODO: implementar
+        return 0;
+    }
+    public double getAdelanto() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setAdelanto(double adelanto) {
+        // TODO: implementar
+    }
+    public String getSituacionAdelanto() {
+        // TODO: implementar
+        return "";
+    }
+    public void setSituacionAdelanto(String situacionAdelanto) {
+        // TODO: implementar
+    }
+    public int[] getDefectuososPorTalla() {
+        // TODO: implementar
+        return new int[0];
+    }
+    public double getMetrosConsumidos() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setMetrosConsumidos(double metrosConsumidos) {
+        // TODO: implementar
+    }
+    public double getMetrosMerma() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setMetrosMerma(double metrosMerma) {
+        // TODO: implementar
+    }
+    public LocalDate getFechaDespacho() {
+        // TODO: implementar
+        return null;
+    }
+    public void setFechaDespacho(LocalDate fechaDespacho) {
+        // TODO: implementar
+    }
+    public Comprobante getComprobante() {
+        // TODO: implementar
+        return null;
+    }
+    public void setComprobante(Comprobante comprobante) {
+        // TODO: implementar
+    }
 
     @Override
     public String toString() {
-        return getNumeroTexto() + " - " + cliente.getNombreCompleto();
+        // TODO: implementar
+        return "";
     }
 }

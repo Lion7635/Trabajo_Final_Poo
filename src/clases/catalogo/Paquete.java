@@ -7,168 +7,118 @@ import clases.prendas.ModeloPrenda;
  * ya existentes (agregación) y tiene un precio promocional cerrado.
  */
 public class Paquete {
-
-    private String codigo;
-    private String nombre;
-    private double precioPromocional;   // precio cerrado por paquete (sin IGV)
-
-    private ModeloPrenda[] modelos;     // prendas incluidas
-    private int[] cantidades;           // cuántas prendas de cada modelo
-    private int totalModelos;
-
-    private ServicioAcabado[] servicios;  // servicios incluidos (se aplican a todas las prendas)
-    private int totalServicios;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - codigo : String
+    //   - nombre : String
+    //   - precioPromocional : double
+    //   - modelos : ModeloPrenda[]
+    //   - cantidades : int[]
+    //   - totalModelos : int
+    //   - servicios : ServicioAcabado[]
+    //   - totalServicios : int
 
     public Paquete(String codigo, String nombre, double precioPromocional) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precioPromocional = precioPromocional;
-        this.modelos = new ModeloPrenda[10];
-        this.cantidades = new int[10];
-        this.totalModelos = 0;
-        this.servicios = new ServicioAcabado[10];
-        this.totalServicios = 0;
+        // TODO: inicializar los atributos
     }
 
     public boolean agregarModelo(ModeloPrenda modelo, int cantidad) {
-        for (int i = 0; i < totalModelos; i++) {
-            if (modelos[i] == modelo) {
-                cantidades[i] = cantidad;
-                return true;
-            }
-        }
-        if (totalModelos == modelos.length) {
-            return false;
-        }
-        modelos[totalModelos] = modelo;
-        cantidades[totalModelos] = cantidad;
-        totalModelos++;
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     public boolean quitarModelo(String codigoModelo) {
-        for (int i = 0; i < totalModelos; i++) {
-            if (modelos[i].getCodigo().equalsIgnoreCase(codigoModelo)) {
-                for (int j = i; j < totalModelos - 1; j++) {
-                    modelos[j] = modelos[j + 1];
-                    cantidades[j] = cantidades[j + 1];
-                }
-                modelos[totalModelos - 1] = null;
-                totalModelos--;
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     public boolean agregarServicio(ServicioAcabado servicio) {
-        for (int i = 0; i < totalServicios; i++) {
-            if (servicios[i] == servicio) {
-                return true;
-            }
-        }
-        if (totalServicios == servicios.length) {
-            return false;
-        }
-        servicios[totalServicios] = servicio;
-        totalServicios++;
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     public boolean quitarServicio(String codigoServicio) {
-        for (int i = 0; i < totalServicios; i++) {
-            if (servicios[i].getCodigo().equalsIgnoreCase(codigoServicio)) {
-                for (int j = i; j < totalServicios - 1; j++) {
-                    servicios[j] = servicios[j + 1];
-                }
-                servicios[totalServicios - 1] = null;
-                totalServicios--;
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     // Prendas que trae un paquete
     public int getPrendasPorPaquete() {
-        int total = 0;
-        for (int i = 0; i < totalModelos; i++) {
-            total += cantidades[i];
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     // Un paquete no se puede vender si alguno de sus modelos está descontinuado
     public boolean estaDisponible() {
-        if (totalModelos == 0) {
-            return false;
-        }
-        for (int i = 0; i < totalModelos; i++) {
-            if (!modelos[i].isActivo()) {
-                return false;
-            }
-        }
-        return true;
+        // TODO: implementar
+        return false;
     }
 
     public boolean contieneModelo(ModeloPrenda modelo) {
-        for (int i = 0; i < totalModelos; i++) {
-            if (modelos[i] == modelo) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     public boolean contieneServicio(ServicioAcabado servicio) {
-        for (int i = 0; i < totalServicios; i++) {
-            if (servicios[i] == servicio) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     // Precio que tendrían las prendas y servicios si se compraran por separado
     public double getPrecioRegular() {
-        double total = 0;
-        for (int i = 0; i < totalModelos; i++) {
-            total += modelos[i].getPrecioVenta() * cantidades[i];
-        }
-        for (int i = 0; i < totalServicios; i++) {
-            total += servicios[i].getPrecioPorPrenda() * getPrendasPorPaquete();
-        }
-        return total;
+        // TODO: implementar
+        return 0;
     }
 
     public String getContenido() {
-        String texto = "";
-        for (int i = 0; i < totalModelos; i++) {
-            texto += cantidades[i] + " " + modelos[i].getNombre();
-            if (i < totalModelos - 1) {
-                texto += ", ";
-            }
-        }
-        for (int i = 0; i < totalServicios; i++) {
-            texto += " + " + servicios[i].getNombre();
-        }
-        return texto;
+        // TODO: implementar
+        return "";
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public double getPrecioPromocional() { return precioPromocional; }
-    public void setPrecioPromocional(double precioPromocional) { this.precioPromocional = precioPromocional; }
-    public ModeloPrenda[] getModelos() { return modelos; }
-    public int[] getCantidades() { return cantidades; }
-    public int getTotalModelos() { return totalModelos; }
-    public ServicioAcabado[] getServicios() { return servicios; }
-    public int getTotalServicios() { return totalServicios; }
+    public String getCodigo() {
+        // TODO: implementar
+        return "";
+    }
+    public void setCodigo(String codigo) {
+        // TODO: implementar
+    }
+    public String getNombre() {
+        // TODO: implementar
+        return "";
+    }
+    public void setNombre(String nombre) {
+        // TODO: implementar
+    }
+    public double getPrecioPromocional() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setPrecioPromocional(double precioPromocional) {
+        // TODO: implementar
+    }
+    public ModeloPrenda[] getModelos() {
+        // TODO: implementar
+        return new ModeloPrenda[0];
+    }
+    public int[] getCantidades() {
+        // TODO: implementar
+        return new int[0];
+    }
+    public int getTotalModelos() {
+        // TODO: implementar
+        return 0;
+    }
+    public ServicioAcabado[] getServicios() {
+        // TODO: implementar
+        return new ServicioAcabado[0];
+    }
+    public int getTotalServicios() {
+        // TODO: implementar
+        return 0;
+    }
 
     @Override
     public String toString() {
-        return codigo + " - " + nombre;
+        // TODO: implementar
+        return "";
     }
 }

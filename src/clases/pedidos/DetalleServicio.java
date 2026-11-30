@@ -6,54 +6,65 @@ import clases.catalogo.ServicioAcabado;
  * Servicio de acabado aplicado a una cantidad de prendas del pedido.
  */
 public class DetalleServicio extends ItemPedido {
-
-    private ServicioAcabado servicio;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - servicio : ServicioAcabado
 
     public DetalleServicio(ServicioAcabado servicio, int cantidadPrendas) {
-        super(cantidadPrendas);
-        this.servicio = servicio;
+        super(cantidadPrendas);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     @Override
     public String getTipoItem() {
-        return "Servicio";
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public String getDescripcion() {
-        return servicio.getNombre() + " (" + cantidad + " prendas)";
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public double getPrecioUnitario() {
-        return servicio.getPrecioPorPrenda();
+        // TODO: implementar
+        return 0;
     }
 
     @Override
     public double calcularSubtotal() {
-        return servicio.getPrecioPorPrenda() * cantidad;
+        // TODO: implementar
+        return 0;
     }
 
     @Override
     public double calcularCosto() {
-        return servicio.getCostoPorPrenda() * cantidad;
+        // TODO: implementar
+        return 0;
     }
 
     // Un servicio no agrega prendas nuevas
     @Override
     public DetallePrenda[] getPrendas() {
+        // TODO: implementar
         return new DetallePrenda[0];
     }
 
     @Override
     public boolean requiereAcabado() {
-        return servicio.isRequiereEtapaAcabado();
+        // TODO: implementar
+        return false;
     }
 
     @Override
     public boolean incluyeLogo() {
-        return servicio.isConLogo();
+        // TODO: implementar
+        return false;
     }
 
-    public ServicioAcabado getServicio() { return servicio; }
+    public ServicioAcabado getServicio() {
+        // TODO: implementar
+        return null;
+    }
 }

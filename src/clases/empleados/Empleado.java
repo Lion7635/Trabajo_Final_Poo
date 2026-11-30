@@ -18,17 +18,15 @@ public abstract class Empleado extends Persona implements Autenticable {
     public static final String MOD_PRODUCCION = "PRODUCCION";         // corte, avance y control de calidad
     public static final String MOD_REPORTES = "REPORTES";
     public static final String MOD_TABLERO = "TABLERO";
-    public static final String MOD_STOCK = "STOCK";                   // consulta de stock de telas
-
-    private String apellidos;
-    private String usuario;
-    private String contrasena;
+    public static final String MOD_STOCK = "STOCK";
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - apellidos : String
+    //   - usuario : String
+    //   - contrasena : String
 
     public Empleado(String dni, String nombres, String apellidos, String usuario, String contrasena) {
-        super(dni, nombres);
-        this.apellidos = apellidos;
-        this.usuario = usuario;
-        this.contrasena = contrasena;
+        super(dni, nombres);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     // Métodos abstractos: los implementa cada rol
@@ -38,19 +36,39 @@ public abstract class Empleado extends Persona implements Autenticable {
 
     @Override
     public boolean autenticar(String usuario, String contrasena) {
-        return this.usuario.equals(usuario) && this.contrasena.equals(contrasena);
+        // TODO: implementar
+        return false;
     }
 
     @Override
     public String getNombreCompleto() {
-        return nombres + " " + apellidos;
+        // TODO: implementar
+        return "";
     }
 
-    public String getDni() { return documento; }
-    public String getApellidos() { return apellidos; }
-    public void setApellidos(String apellidos) { this.apellidos = apellidos; }
-    public String getUsuario() { return usuario; }
-    public void setUsuario(String usuario) { this.usuario = usuario; }
-    public String getContrasena() { return contrasena; }
-    public void setContrasena(String contrasena) { this.contrasena = contrasena; }
+    public String getDni() {
+        // TODO: implementar
+        return "";
+    }
+    public String getApellidos() {
+        // TODO: implementar
+        return "";
+    }
+    public void setApellidos(String apellidos) {
+        // TODO: implementar
+    }
+    public String getUsuario() {
+        // TODO: implementar
+        return "";
+    }
+    public void setUsuario(String usuario) {
+        // TODO: implementar
+    }
+    public String getContrasena() {
+        // TODO: implementar
+        return "";
+    }
+    public void setContrasena(String contrasena) {
+        // TODO: implementar
+    }
 }

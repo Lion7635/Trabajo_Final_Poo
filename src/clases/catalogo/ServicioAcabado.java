@@ -4,39 +4,65 @@ package clases.catalogo;
  * Servicio de acabado: estampado, bordado de logo, empaque personalizado (RF04).
  */
 public class ServicioAcabado {
-
-    private String codigo;
-    private String nombre;
-    private double precioPorPrenda;
-    private double costoPorPrenda;
-    private boolean requiereEtapaAcabado;  // estampado o bordado -> el pedido pasa por "En Acabado"
-    private boolean conLogo;               // aplica el precio especial institucional
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - codigo : String
+    //   - nombre : String
+    //   - precioPorPrenda : double
+    //   - costoPorPrenda : double
+    //   - requiereEtapaAcabado : boolean
+    //   - conLogo : boolean
 
     public ServicioAcabado(String codigo, String nombre, double precioPorPrenda, double costoPorPrenda,
             boolean requiereEtapaAcabado, boolean conLogo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precioPorPrenda = precioPorPrenda;
-        this.costoPorPrenda = costoPorPrenda;
-        this.requiereEtapaAcabado = requiereEtapaAcabado;
-        this.conLogo = conLogo;
+        // TODO: inicializar los atributos
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public double getPrecioPorPrenda() { return precioPorPrenda; }
-    public void setPrecioPorPrenda(double precioPorPrenda) { this.precioPorPrenda = precioPorPrenda; }
-    public double getCostoPorPrenda() { return costoPorPrenda; }
-    public void setCostoPorPrenda(double costoPorPrenda) { this.costoPorPrenda = costoPorPrenda; }
-    public boolean isRequiereEtapaAcabado() { return requiereEtapaAcabado; }
-    public void setRequiereEtapaAcabado(boolean requiereEtapaAcabado) { this.requiereEtapaAcabado = requiereEtapaAcabado; }
-    public boolean isConLogo() { return conLogo; }
-    public void setConLogo(boolean conLogo) { this.conLogo = conLogo; }
+    public String getCodigo() {
+        // TODO: implementar
+        return "";
+    }
+    public void setCodigo(String codigo) {
+        // TODO: implementar
+    }
+    public String getNombre() {
+        // TODO: implementar
+        return "";
+    }
+    public void setNombre(String nombre) {
+        // TODO: implementar
+    }
+    public double getPrecioPorPrenda() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setPrecioPorPrenda(double precioPorPrenda) {
+        // TODO: implementar
+    }
+    public double getCostoPorPrenda() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setCostoPorPrenda(double costoPorPrenda) {
+        // TODO: implementar
+    }
+    public boolean isRequiereEtapaAcabado() {
+        // TODO: implementar
+        return false;
+    }
+    public void setRequiereEtapaAcabado(boolean requiereEtapaAcabado) {
+        // TODO: implementar
+    }
+    public boolean isConLogo() {
+        // TODO: implementar
+        return false;
+    }
+    public void setConLogo(boolean conLogo) {
+        // TODO: implementar
+    }
 
     @Override
     public String toString() {
-        return codigo + " - " + nombre;
+        // TODO: implementar
+        return "";
     }
 }

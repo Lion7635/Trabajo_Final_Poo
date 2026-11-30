@@ -3,18 +3,20 @@ package clases.empleados;
 public class EjecutivoVentas extends Empleado {
 
     public EjecutivoVentas(String dni, String nombres, String apellidos, String usuario, String contrasena) {
-        super(dni, nombres, apellidos, usuario, contrasena);
+        super(dni, nombres, apellidos, usuario, contrasena);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     @Override
     public String getRol() {
-        return "Ejecutivo de Ventas";
+        // TODO: implementar
+        return "";
     }
 
     // Solo gestiona clientes, pedidos y cobros
     @Override
     public boolean tienePermiso(String modulo) {
-        return modulo.equals(MOD_CLIENTES) || modulo.equals(MOD_PEDIDOS)
-                || modulo.equals(MOD_TABLERO) || modulo.equals(MOD_STOCK);
+        // TODO: implementar
+        return false;
     }
 }

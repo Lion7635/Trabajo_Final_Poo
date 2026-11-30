@@ -7,87 +7,77 @@ import clases.inventario.Tela;
  * Paquete promocional pedido en una talla y un color.
  */
 public class DetallePaquete extends ItemPedido {
-
-    private Paquete paquete;
-    private String talla;
-    private String color;
-    private Tela[] telas;   // tela de cada modelo del paquete en el color elegido (mismo orden)
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - paquete : Paquete
+    //   - talla : String
+    //   - color : String
+    //   - telas : Tela[]
 
     public DetallePaquete(Paquete paquete, String talla, String color, Tela[] telas, int cantidad) {
-        super(cantidad);
-        this.paquete = paquete;
-        this.talla = talla;
-        this.color = color;
-        this.telas = telas;
+        super(cantidad);   // llamada al constructor del padre (ya está hecha)
+        // TODO: inicializar los atributos
     }
 
     @Override
     public String getTipoItem() {
-        return "Paquete";
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public String getDescripcion() {
-        return paquete.getNombre() + " - " + color + " - Talla " + talla + " [" + paquete.getContenido() + "]";
+        // TODO: implementar
+        return "";
     }
 
     @Override
     public double getPrecioUnitario() {
-        return paquete.getPrecioPromocional();
+        // TODO: implementar
+        return 0;
     }
 
     // Se respeta el precio promocional cerrado
     @Override
     public double calcularSubtotal() {
-        return paquete.getPrecioPromocional() * cantidad;
+        // TODO: implementar
+        return 0;
     }
 
     @Override
     public double calcularCosto() {
-        double costo = 0;
-        DetallePrenda[] prendas = getPrendas();
-        for (int i = 0; i < prendas.length; i++) {
-            costo += prendas[i].calcularCosto();
-        }
-        int totalPrendas = getTotalPrendas();
-        for (int i = 0; i < paquete.getTotalServicios(); i++) {
-            costo += paquete.getServicios()[i].getCostoPorPrenda() * totalPrendas;
-        }
-        return costo;
+        // TODO: implementar
+        return 0;
     }
 
     // Convierte el paquete en sus prendas: cantidad de paquetes x prendas de cada modelo
     @Override
     public DetallePrenda[] getPrendas() {
-        DetallePrenda[] prendas = new DetallePrenda[paquete.getTotalModelos()];
-        for (int i = 0; i < paquete.getTotalModelos(); i++) {
-            prendas[i] = new DetallePrenda(paquete.getModelos()[i], telas[i], talla,
-                    paquete.getCantidades()[i] * cantidad);
-        }
-        return prendas;
+        // TODO: implementar
+        return new DetallePrenda[0];
     }
 
     @Override
     public boolean requiereAcabado() {
-        for (int i = 0; i < paquete.getTotalServicios(); i++) {
-            if (paquete.getServicios()[i].isRequiereEtapaAcabado()) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
     @Override
     public boolean incluyeLogo() {
-        for (int i = 0; i < paquete.getTotalServicios(); i++) {
-            if (paquete.getServicios()[i].isConLogo()) {
-                return true;
-            }
-        }
+        // TODO: implementar
         return false;
     }
 
-    public Paquete getPaquete() { return paquete; }
-    public String getTalla() { return talla; }
-    public String getColor() { return color; }
+    public Paquete getPaquete() {
+        // TODO: implementar
+        return null;
+    }
+    public String getTalla() {
+        // TODO: implementar
+        return "";
+    }
+    public String getColor() {
+        // TODO: implementar
+        return "";
+    }
 }

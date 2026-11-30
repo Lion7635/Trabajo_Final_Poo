@@ -7,17 +7,14 @@ import clases.interfaces.Inventariable;
  * Implementa la interfaz Inventariable: el control de stock es igual para telas e insumos.
  */
 public abstract class MateriaPrima implements Inventariable {
-
-    protected String codigo;
-    protected double stock;          // metros (tela) o unidades (insumo)
-    protected double stockMinimo;
-    protected double costoUnitario;  // costo por metro o por unidad
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   # codigo : String
+    //   # stock : double
+    //   # stockMinimo : double
+    //   # costoUnitario : double
 
     public MateriaPrima(String codigo, double stock, double stockMinimo, double costoUnitario) {
-        this.codigo = codigo;
-        this.stock = stock;
-        this.stockMinimo = stockMinimo;
-        this.costoUnitario = costoUnitario;
+        // TODO: inicializar los atributos
     }
 
     public abstract String getDescripcion();
@@ -26,30 +23,53 @@ public abstract class MateriaPrima implements Inventariable {
 
     @Override
     public boolean haySuficiente(double cantidad) {
-        return stock >= cantidad;
+        // TODO: implementar
+        return false;
     }
 
     @Override
     public void descontar(double cantidad) {
-        stock = stock - cantidad;
+        // TODO: implementar
     }
 
     @Override
     public boolean estaBajoMinimo() {
-        return stock < stockMinimo;
+        // TODO: implementar
+        return false;
     }
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
-    public double getStock() { return stock; }
-    public void setStock(double stock) { this.stock = stock; }
-    public double getStockMinimo() { return stockMinimo; }
-    public void setStockMinimo(double stockMinimo) { this.stockMinimo = stockMinimo; }
-    public double getCostoUnitario() { return costoUnitario; }
-    public void setCostoUnitario(double costoUnitario) { this.costoUnitario = costoUnitario; }
+    public String getCodigo() {
+        // TODO: implementar
+        return "";
+    }
+    public void setCodigo(String codigo) {
+        // TODO: implementar
+    }
+    public double getStock() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setStock(double stock) {
+        // TODO: implementar
+    }
+    public double getStockMinimo() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setStockMinimo(double stockMinimo) {
+        // TODO: implementar
+    }
+    public double getCostoUnitario() {
+        // TODO: implementar
+        return 0;
+    }
+    public void setCostoUnitario(double costoUnitario) {
+        // TODO: implementar
+    }
 
     @Override
     public String toString() {
-        return codigo + " - " + getDescripcion();
+        // TODO: implementar
+        return "";
     }
 }

@@ -10,40 +10,36 @@ import java.time.LocalDate;
  * RF07 - Emisión de comprobantes con numeración correlativa por serie.
  */
 public class GestionComprobantes {
-
-    private Comprobante[] comprobantes;
-    private int totalComprobantes;
-    private int correlativoBoletas;
-    private int correlativoFacturas;
+    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
+    //   - comprobantes : Comprobante[]
+    //   - totalComprobantes : int
+    //   - correlativoBoletas : int
+    //   - correlativoFacturas : int
 
     public GestionComprobantes() {
-        comprobantes = new Comprobante[300];
-        totalComprobantes = 0;
-        correlativoBoletas = 0;
-        correlativoFacturas = 0;
+        // TODO: inicializar los atributos
     }
 
     public Comprobante emitirBoleta(Pedido pedido, LocalDate fecha) {
-        correlativoBoletas++;
-        Comprobante c = new Boleta(String.format("B001-%06d", correlativoBoletas), fecha, pedido);
-        guardar(c);
-        return c;
+        // TODO: implementar
+        return null;
     }
 
     public Comprobante emitirFactura(Pedido pedido, LocalDate fecha, String ruc, String razonSocial) {
-        correlativoFacturas++;
-        Comprobante c = new Factura(String.format("F001-%06d", correlativoFacturas), fecha, pedido, ruc, razonSocial);
-        guardar(c);
-        return c;
+        // TODO: implementar
+        return null;
     }
 
     private void guardar(Comprobante c) {
-        if (totalComprobantes < comprobantes.length) {
-            comprobantes[totalComprobantes] = c;
-            totalComprobantes++;
-        }
+        // TODO: implementar
     }
 
-    public Comprobante[] getComprobantes() { return comprobantes; }
-    public int getTotalComprobantes() { return totalComprobantes; }
+    public Comprobante[] getComprobantes() {
+        // TODO: implementar
+        return new Comprobante[0];
+    }
+    public int getTotalComprobantes() {
+        // TODO: implementar
+        return 0;
+    }
 }
