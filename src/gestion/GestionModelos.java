@@ -203,6 +203,10 @@ public class GestionModelos {
         return false;
     }
 
-    public ModeloPrenda[] getModelos() { return modelos; }
-    public int getTotalModelos() { return totalModelos; }
+    public ModeloPrenda[] getModelos() { 
+        return modelos; 
+    }
+    public int getTotalModelos() { 
+        return totalModelos; 
+    }
 }
