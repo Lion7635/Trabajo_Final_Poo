@@ -31,13 +31,28 @@ Por cada clase:
 
 ## Reparto
 
-| Integrante | Pasos |
-| --- | --- |
-| 1 | 1 y 2 (personas y clientes) |
-| 2 | 3 y 4 (productos e inventario) |
-| 3 | 5 y 6 (pedidos y cobro) |
+| Parte | Integrante | Clases | Qué muestra en la expo |
+| --- | --- | --- | --- |
+| 1 | Leonardo | `Persona`, `Empleado`, `Administrador`, `EjecutivoVentas`, `JefeProduccion`, `Cliente` y sus 3 tipos, `GestionEmpleados`, `GestionClientes`, `Comprobante`, `Boleta`, `Factura`, `GestionComprobantes`, `GestionReportes` | Login con los 3 roles y su menú (RF09), empleados (RF01), clientes con descuento, búsqueda y orden (RF03); al cierre, boleta o factura de un pedido entregado y los reportes (RF07, RF10) |
+| 2 | Sebas | `MateriaPrima`, `Tela`, `Insumo`, `ModeloPrenda`, `Polo`, `Jean`, `Casaca`, `InsumoRequerido`, `ServicioAcabado`, `Paquete`, `GestionTelas`, `GestionInsumos`, `GestionModelos`, `GestionServicios`, `GestionPaquetes` | Telas e insumos con aviso de bajo mínimo (RF04), modelos con costo distinto para Polo, Jean y Casaca (RF02), paquetes y consulta de stock |
+| 3 | Compañero 3 | `ItemPedido`, `DetallePrenda`, `DetalleServicio`, `DetallePaquete`, `HistorialEstado`, `Pedido`, `GestionPedidos` | Pedido nuevo con prendas, servicio y paquete (RF05), adelanto del 50% (RF06), etapas de producción y control de calidad (RF08), tablero (RF10) y despacho (RF07) |
 
-El paso 5 usa clases de los pasos 1 a 4. Si llegas antes, escribe primero los atributos y constructores y pide a tu compañero que suba su parte.
+Cada uno toca solo sus archivos, así no hay conflictos al hacer Push.
+
+### Orden para subir
+
+1. **Parte 1 primero:** sin `Empleado` y `GestionEmpleados` el login no deja entrar y nadie puede probar sus ventanas.
+2. Parte 2: sin modelos ni telas no se pueden crear pedidos.
+3. Parte 3 al final, probando el flujo completo.
+
+## Guion de la exposición
+
+1. **Leonardo:** entra como `admin`, luego como `cmendoza` y `rhuaman`, y muestra que cada rol ve un menú distinto. Registra un empleado y un cliente mayorista, y usa Buscar y Ordenar A-Z.
+2. **Sebas:** registra una tela con poco stock y muestra el aviso. Crea un modelo y compara el costo de Polo, Jean y Casaca. Arma un paquete y abre Stock de telas.
+3. **Compañero 3:** entra como `cmendoza`, crea un pedido para el cliente de Leonardo con el modelo de Sebas y confirma el adelanto. Luego entra como `rhuaman`, avanza las etapas y el control de calidad, muestra el tablero y despacha.
+4. **Leonardo (cierre):** muestra la boleta o factura del pedido despachado y los reportes gerenciales.
+
+**Antes de la expo:** en una sola laptop, Pull, Clean and Build (Shift + F11) y un ensayo completo. Cada uno debe poder explicar en el código su clase padre, una clase hija y los métodos registrar y buscar de su gestión.
 
 ## Cómo trabajar con Git en NetBeans
 
