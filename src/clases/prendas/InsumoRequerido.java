@@ -7,23 +7,22 @@ import clases.inventario.Insumo;
  * Ej. una Casaca usa 1 cierre y 4 broches por prenda.
  */
 public class InsumoRequerido {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - insumo : Insumo
-    //   - cantidadPorPrenda : double
+
+    private Insumo insumo;
+    private double cantidadPorPrenda;
 
     public InsumoRequerido(Insumo insumo, double cantidadPorPrenda) {
-        // TODO: inicializar los atributos
+        this.insumo = insumo;
+        this.cantidadPorPrenda = cantidadPorPrenda;
     }
 
-    public Insumo getInsumo() {
-        // TODO: implementar
-        return null;
+    public Insumo getInsumo() { 
+        return insumo; 
     }
-    public double getCantidadPorPrenda() {
-        // TODO: implementar
-        return 0;
+    public double getCantidadPorPrenda() { 
+        return cantidadPorPrenda; 
     }
-    public void setCantidadPorPrenda(double cantidadPorPrenda) {
-        // TODO: implementar
+    public void setCantidadPorPrenda(double cantidadPorPrenda) { 
+        this.cantidadPorPrenda = cantidadPorPrenda; 
     }
 }
