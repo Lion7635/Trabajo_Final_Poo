@@ -7,12 +7,13 @@ import utilitario.Validador;
  * RF04 - Gestión de insumos y avíos.
  */
 public class GestionInsumos {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - insumos : Insumo[]
-    //   - totalInsumos : int
+
+    private Insumo[] insumos;
+    private int totalInsumos;
 
     public GestionInsumos() {
-        // TODO: crear el arreglo y el contador antes de registrar los datos
+        insumos = new Insumo[100];
+        totalInsumos = 0;
 
         // Datos iniciales: se registran al crear la gestión (igual que en los laboratorios)
         // código, nombre, unidad, stock, stock mínimo, costo unitario
@@ -26,36 +27,79 @@ public class GestionInsumos {
     }
 
     public Insumo buscarPorCodigo(String codigo) {
-        // TODO: implementar
+        for (int i = 0; i < totalInsumos; i++) {
+            if (insumos[i].getCodigo().equalsIgnoreCase(codigo)) {
+                return insumos[i];
+            }
+        }
         return null;
     }
 
     private String validarDatos(Insumo in) {
-        // TODO: implementar
-        return "Pendiente de implementar: validarDatos()";
+        if (Validador.esVacio(in.getCodigo()) || Validador.esVacio(in.getNombre()) || Validador.esVacio(in.getUnidad())) {
+            return "Código, nombre y unidad son obligatorios.";
+        }
+        if (in.getStock() < 0 || in.getStockMinimo() < 0) {
+            return "El stock y el stock mínimo no pueden ser negativos.";
+        }
+        if (in.getCostoUnitario() < 0) {
+            return "El costo unitario no puede ser negativo.";
+        }
+        return null;
     }
 
     public String registrar(Insumo in) {
-        // TODO: implementar
-        return "Pendiente de implementar: registrar()";
+        String error = validarDatos(in);
+        if (error != null) {
+            return error;
+        }
+        if (totalInsumos == insumos.length) {
+            return "No hay espacio para más insumos.";
+        }
+        if (buscarPorCodigo(in.getCodigo()) != null) {
+            return "Ya existe un insumo con el código " + in.getCodigo() + ".";
+        }
+        insumos[totalInsumos] = in;
+        totalInsumos++;
+        return null;
     }
 
     public String actualizar(Insumo datos) {
-        // TODO: implementar
-        return "Pendiente de implementar: actualizar()";
+        String error = validarDatos(datos);
+        if (error != null) {
+            return error;
+        }
+        Insumo in = buscarPorCodigo(datos.getCodigo());
+        if (in == null) {
+            return "No existe un insumo con el código " + datos.getCodigo() + ".";
+        }
+        in.setNombre(datos.getNombre());
+        in.setUnidad(datos.getUnidad());
+        in.setStock(datos.getStock());
+        in.setStockMinimo(datos.getStockMinimo());
+        in.setCostoUnitario(datos.getCostoUnitario());
+        return null;
     }
 
     public String eliminar(String codigo, GestionModelos gestionModelos) {
-        // TODO: implementar
-        return "Pendiente de implementar: eliminar()";
+        for (int i = 0; i < totalInsumos; i++) {
+            if (insumos[i].getCodigo().equalsIgnoreCase(codigo)) {
+                for (int k = 0; k < gestionModelos.getTotalModelos(); k++) {
+                    if (gestionModelos.getModelos()[k].usaInsumo(insumos[i])) {
+                        return "No se puede eliminar: lo usa el modelo " + gestionModelos.getModelos()[k].getNombre() + ".";
+                    }
+                }
+                for (int j = i; j < totalInsumos - 1; j++) {
+                    insumos[j] = insumos[j + 1];
+                }
+                insumos[totalInsumos - 1] = null;
+                totalInsumos--;
+                return null;
+            }
+        }
+        return "No existe un insumo con el código " + codigo + ".";
     }
 
-    public Insumo[] getInsumos() {
-        // TODO: implementar
-        return new Insumo[0];
-    }
-    public int getTotalInsumos() {
-        // TODO: implementar
-        return 0;
-    }
+    public Insumo[] getInsumos() { return insumos; }
+    public int getTotalInsumos() { return totalInsumos; }
 }
