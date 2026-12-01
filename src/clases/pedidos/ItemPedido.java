@@ -7,7 +7,7 @@ import clases.inventario.Tela;
 /**
  * Clase abstracta para cada línea del pedido (RF05).
  * Subclases: DetallePrenda, DetalleServicio, DetallePaquete.
- * La factura recorre el arreglo de ítems y llama a sus métodos sin saber de qué tipo son (polimorfismo).
+ * La factura da un recorrido al arreglo de ítems y llama a sus métodos sin saber de qué tipo son (polimorfismo).
  */
 public abstract class ItemPedido implements Calculable {
     // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
