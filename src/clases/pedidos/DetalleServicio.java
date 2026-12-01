@@ -30,7 +30,7 @@ public class DetalleServicio extends ItemPedido {
 
     @Override
     public double getPrecioUnitario() {
-        return calcularCosto();
+        return servicio.getPrecioPorPrenda();
     }
 
     @Override
@@ -42,7 +42,7 @@ public class DetalleServicio extends ItemPedido {
     @Override
     public double calcularCosto() {
         // Asumimos que ServicioAcabado tiene un método para obtener su precio
-        return servicio.getPrecio();
+        return servicio.getCostoPorPrenda() * getCantidad();
     }
 
     // Un servicio no agrega prendas nuevas
@@ -54,13 +54,13 @@ public class DetalleServicio extends ItemPedido {
     @Override
     public boolean requiereAcabado() {
         // El servicio en sí mismo es un acabado, no requiere otro extra
-        return false;
+        return servicio.isRequiereEtapaAcabado();
     }
 
     @Override
     public boolean incluyeLogo() {
         // Depende de la lógica de tu negocio, por defecto false
-        return false;
+        return servicio.isConLogo();
     }
 
     public ServicioAcabado getServicio() {

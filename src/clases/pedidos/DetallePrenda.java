@@ -37,7 +37,7 @@ public class DetallePrenda extends ItemPedido {
     public double getPrecioUnitario() {
         // El precio unitario es el costo calculado más el margen (si lo hubiera). 
         // Por ahora usamos el costo del modelo.
-        return calcularCosto(); 
+        return modelo.getPrecioVenta(); 
     }
 
     @Override
@@ -50,7 +50,7 @@ public class DetallePrenda extends ItemPedido {
     @Override
     public double calcularCosto() {
         // Aquí ocurre la magia: el modelo sabe cuánto cuesta fabricarse
-        return modelo.calcularCosto(); 
+        return modelo.calcularCostoProduccion(talla, tela.getCostoMetro()) * getCantidad(); 
     }
 
     @Override
@@ -62,13 +62,13 @@ public class DetallePrenda extends ItemPedido {
     @Override
     public boolean requiereAcabado() {
         // Se lo preguntamos al modelo específico
-        return modelo.requiereAcabado();
+        return false;
     }
 
     @Override
     public boolean incluyeLogo() {
         // Se lo preguntamos al modelo específico
-        return modelo.incluyeLogo();
+        return false;
     }
 
     public ModeloPrenda getModelo() {

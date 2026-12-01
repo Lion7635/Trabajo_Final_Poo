@@ -1,23 +1,22 @@
 package clases.pedidos;
 
 import clases.catalogo.Paquete;
+import clases.catalogo.ServicioAcabado;
 import clases.inventario.Tela;
 
 /**
  * Paquete de promocion pedido en una talla y color.
- * @author [20243804]
+ * @author [Escribe aquí tu Nombre]
  */
 public class DetallePaquete extends ItemPedido {
     
-    // Atributos
     private Paquete paquete;
     private String talla;
     private String color;
     private Tela[] telas;
 
     public DetallePaquete(Paquete paquete, String talla, String color, Tela[] telas, int cantidad) {
-        super(cantidad);   // llamada al constructor del padre (ya está hecha)
-        // Inicializamos los atributos
+        super(cantidad);
         this.paquete = paquete;
         this.talla = talla;
         this.color = color;
@@ -25,93 +24,95 @@ public class DetallePaquete extends ItemPedido {
     }
 
     @Override
-    public String getTipoItem() {
-        return "Paquete";
-    }
+    public String getTipoItem() { return "Paquete"; }
 
     @Override
     public String getDescripcion() {
-        return "Paquete Promocional: " + paquete.getNombre() + " - Talla: " + talla + " - Color: " + color;
+        return "Paquete: " + paquete.getNombre() + " - Talla: " + talla + " - Color: " + color;
     }
 
     @Override
     public double getPrecioUnitario() {
-        // Asumimos que la clase Paquete tiene un método para obtener su precio promocional
         return paquete.getPrecioPromocional();
     }
 
-    // Se respeta el precio promocional cerrado
     @Override
     public double calcularSubtotal() {
-        // Subtotal = Precio promocional del paquete * cantidad de paquetes
         return getPrecioUnitario() * getCantidad();
     }
 
     @Override
     public double calcularCosto() {
-        // El costo de un paquete es la suma del costo de todas las prendas que lo componen
         double costoTotal = 0;
+        
+        // 1. Sumar el costo de las prendas (modelos)
         DetallePrenda[] prendas = getPrendas();
         for (DetallePrenda p : prendas) {
             if (p != null) {
                 costoTotal += p.calcularCosto();
             }
         }
+        
+        // 2. Sumar el costo de los servicios (acabados) - Instrucción de tu compañero
+        if (paquete.getServicios() != null) {
+            for (ServicioAcabado s : paquete.getServicios()) {
+                if (s != null) {
+                    costoTotal += s.getCostoPorPrenda() * getTotalPrendas();
+                }
+            }
+        }
+        
         return costoTotal;
     }
 
-    // Convierte el paquete en sus prendas: cantidad de paquetes x prendas de cada modelo
     @Override
     public DetallePrenda[] getPrendas() {
-        // NOTA IMPORTANTE: Como no tengo el código de la clase 'Paquete', asumo 
-        // que tiene un método 'getModelos()' o 'getPrendasBase()' que devuelve las prendas.
-        // Si en tu proyecto se llama diferente, deberás cambiar el nombre del método.
-        
-        /* 
-        // Lógica ideal (descomenta si tu clase Paquete tiene getModelos()):
-        ModeloPrenda[] modelos = paquete.getModelos(); 
-        if (modelos == null) return new DetallePrenda[0];
-        
-        DetallePrenda[] resultado = new DetallePrenda[modelos.length];
-        for (int i = 0; i < modelos.length; i++) {
-            Tela telaAsignada = (this.telas != null && i < this.telas.length) ? this.telas[i] : null;
-            // Creamos una prenda por cada modelo que contiene el paquete
-            resultado[i] = new DetallePrenda(modelos[i], telaAsignada, this.talla, this.cantidad);
+        // Instrucción de tu compañero: Recorrer paquete.getTotalModelos()
+        if (paquete == null || paquete.getModelos() == null) {
+            return new DetallePrenda[0];
         }
-        return resultado;
-        */
         
-        // Por ahora, retornamos un arreglo vacío para que no marque error.
-        return new DetallePrenda[0];
+        int totalModelos = paquete.getTotalModelos();
+        DetallePrenda[] resultado = new DetallePrenda[totalModelos];
+        
+        for (int i = 0; i < totalModelos; i++) {
+            Tela telaAsignada = (this.telas != null && i < this.telas.length) ? this.telas[i] : null;
+            int cantidadPrenda = paquete.getCantidades()[i] * getCantidad();
+            
+            // Crear el nuevo DetallePrenda
+            resultado[i] = new DetallePrenda(paquete.getModelos()[i], telaAsignada, this.talla, cantidadPrenda);
+        }
+        
+        return resultado;
     }
 
     @Override
     public boolean requiereAcabado() {
-        // Si alguna de las prendas del paquete requiere acabado, el paquete entero lo requiere
-        for (DetallePrenda p : getPrendas()) {
-            if (p != null && p.requiereAcabado()) return true;
+        // Instrucción de tu compañero: Revisar paquete.getServicios()
+        if (paquete.getServicios() != null) {
+            for (ServicioAcabado s : paquete.getServicios()) {
+                if (s != null && s.isRequiereEtapaAcabado()) {
+                    return true;
+                }
+            }
         }
         return false;
     }
 
     @Override
     public boolean incluyeLogo() {
-        // Si alguna de las prendas incluye logo, el paquete lo incluye
-        for (DetallePrenda p : getPrendas()) {
-            if (p != null && p.incluyeLogo()) return true;
+        // Instrucción de tu compañero: Revisar paquete.getServicios()
+        if (paquete.getServicios() != null) {
+            for (ServicioAcabado s : paquete.getServicios()) {
+                if (s != null && s.isConLogo()) {
+                    return true;
+                }
+            }
         }
         return false;
     }
 
-    public Paquete getPaquete() {
-        return this.paquete;
-    }
-    
-    public String getTalla() {
-        return this.talla;
-    }
-    
-    public String getColor() {
-        return this.color;
-    }
+    public Paquete getPaquete() { return this.paquete; }
+    public String getTalla() { return this.talla; }
+    public String getColor() { return this.color; }
 }
