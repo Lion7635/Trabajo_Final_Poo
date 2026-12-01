@@ -21,7 +21,7 @@ import utilitario.Validador;
 
 /**
  * RF05 y RF06 - Registro de pedidos y control de su flujo operativo.
- * Convención: los métodos devuelven null si todo salió bien o el texto con la causa del rechazo.
+ * Convención: Los métodos devuelven un null si todo salió bien o el texto con la causa del rechazo.
  */
 public class GestionPedidos {
 
