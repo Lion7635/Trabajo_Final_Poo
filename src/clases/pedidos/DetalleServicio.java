@@ -4,67 +4,66 @@ import clases.catalogo.ServicioAcabado;
 
 /**
  * Servicio de acabado aplicado a una cantidad de prendas del pedido.
+ * @author [20243804]
  */
 public class DetalleServicio extends ItemPedido {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - servicio : ServicioAcabado
+    
+    // Atributo de la clase
+    private ServicioAcabado servicio;
 
     public DetalleServicio(ServicioAcabado servicio, int cantidadPrendas) {
         super(cantidadPrendas);   // llamada al constructor del padre (ya está hecha)
-        // TODO: inicializar los atributos
+        // Inicializamos el atributo
+        this.servicio = servicio;
     }
 
     @Override
     public String getTipoItem() {
-        // TODO: implementar
-        return "";
+        return "Servicio";
     }
 
     @Override
     public String getDescripcion() {
-        // TODO: implementar
-        return "";
+        // Asumiendo que ServicioAcabado tiene un método getNombre()
+        return "Servicio de acabado: " + servicio.getNombre();
     }
 
     @Override
     public double getPrecioUnitario() {
-        // TODO: implementar
-        return 0;
+        return calcularCosto();
     }
 
     @Override
     public double calcularSubtotal() {
-        // TODO: implementar
-        return 0;
+        // El subtotal es el precio del servicio multiplicado por la cantidad de prendas
+        return getPrecioUnitario() * getCantidad();
     }
 
     @Override
     public double calcularCosto() {
-        // TODO: implementar
-        return 0;
+        // Asumimos que ServicioAcabado tiene un método para obtener su precio
+        return servicio.getPrecio();
     }
 
     // Un servicio no agrega prendas nuevas
     @Override
     public DetallePrenda[] getPrendas() {
-        // TODO: implementar
         return new DetallePrenda[0];
     }
 
     @Override
     public boolean requiereAcabado() {
-        // TODO: implementar
+        // El servicio en sí mismo es un acabado, no requiere otro extra
         return false;
     }
 
     @Override
     public boolean incluyeLogo() {
-        // TODO: implementar
+        // Depende de la lógica de tu negocio, por defecto false
         return false;
     }
 
     public ServicioAcabado getServicio() {
-        // TODO: implementar
-        return null;
+        return this.servicio;
     }
 }
