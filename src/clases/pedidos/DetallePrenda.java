@@ -5,81 +5,86 @@ import clases.prendas.ModeloPrenda;
 
 /**
  * Línea de pedido por el modelo, color (tela) y talla.
+ * @author [20243804]
  */
 public class DetallePrenda extends ItemPedido {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - modelo : ModeloPrenda
-    //   - tela : Tela
-    //   - talla : String
+    
+    // Atributos de la clase
+    private ModeloPrenda modelo;
+    private Tela tela;
+    private String talla;
 
     public DetallePrenda(ModeloPrenda modelo, Tela tela, String talla, int cantidad) {
         super(cantidad);   // llamada al constructor del padre (ya está hecha)
-        // TODO: inicializar los atributos
+        // Inicializamos los atributos
+        this.modelo = modelo;
+        this.tela = tela;
+        this.talla = talla;
     }
 
     @Override
     public String getTipoItem() {
-        // TODO: implementar
-        return "";
+        return "Prenda"; // Definimos el tipo según la lógica
     }
 
     @Override
     public String getDescripcion() {
-        // TODO: implementar
-        return "";
+        // Asumiendo que ModeloPrenda tiene un método getNombre()
+        return "Prenda: " + modelo.getNombre() + " - Talla: " + talla + " - Color: " + getColor();
     }
 
     @Override
     public double getPrecioUnitario() {
-        // TODO: implementar
-        return 0;
+        // El precio unitario es el costo calculado más el margen (si lo hubiera). 
+        // Por ahora usamos el costo del modelo.
+        return calcularCosto(); 
     }
 
     @Override
     public double calcularSubtotal() {
-        // TODO: implementar
-        return 0;
+        // Subtotal = Precio unitario multiplicado por la cantidad
+        return getPrecioUnitario() * getCantidad();
     }
 
     // Usa el método polimórfico del modelo (Polo, Jean o Casaca)
     @Override
     public double calcularCosto() {
-        // TODO: implementar
-        return 0;
+        // Aquí ocurre la magia: el modelo sabe cuánto cuesta fabricarse
+        return modelo.calcularCosto(); 
     }
 
     @Override
     public DetallePrenda[] getPrendas() {
-        // TODO: implementar
-        return new DetallePrenda[0];
+        // Como esta clase ya ES una prenda, devolvemos un arreglo con ella misma
+        return new DetallePrenda[]{this};
     }
 
     @Override
     public boolean requiereAcabado() {
-        // TODO: implementar
-        return false;
+        // Se lo preguntamos al modelo específico
+        return modelo.requiereAcabado();
     }
 
     @Override
     public boolean incluyeLogo() {
-        // TODO: implementar
-        return false;
+        // Se lo preguntamos al modelo específico
+        return modelo.incluyeLogo();
     }
 
     public ModeloPrenda getModelo() {
-        // TODO: implementar
-        return null;
+        return this.modelo;
     }
+    
     public Tela getTela() {
-        // TODO: implementar
-        return null;
+        return this.tela;
     }
+    
     public String getTalla() {
-        // TODO: implementar
-        return "";
+        return this.talla;
     }
+    
     public String getColor() {
-        // TODO: implementar
-        return "";
+        // Asumiendo que la clase Tela tiene un método para obtener su color
+        return this.tela.getColor(); 
     }
 }
