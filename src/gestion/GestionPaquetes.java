@@ -9,12 +9,13 @@ import utilitario.Validador;
  * RF04 - Gestión de paquetes promocionales.
  */
 public class GestionPaquetes {
+
     private Paquete[] paquetes;
     private int totalPaquetes;
 
     public GestionPaquetes(GestionModelos gestionModelos, GestionServicios gestionServicios) {
-       paquetes = new Paquete[50];
-       totalPaquetes = 0;
+        paquetes = new Paquete[50];
+        totalPaquetes = 0;
 
         // Datos iniciales: se registran al crear la gestión (igual que en los laboratorios)
         // Un paquete agrupa modelos y servicios que ya existen (agregación)
@@ -32,7 +33,7 @@ public class GestionPaquetes {
         registrar(kit);
     }
 
-     public Paquete buscarPorCodigo(String codigo) {
+    public Paquete buscarPorCodigo(String codigo) {
         for (int i = 0; i < totalPaquetes; i++) {
             if (paquetes[i].getCodigo().equalsIgnoreCase(codigo)) {
                 return paquetes[i];
@@ -117,6 +118,10 @@ public class GestionPaquetes {
         return false;
     }
 
-    public Paquete[] getPaquetes() { return paquetes; }
-    public int getTotalPaquetes() { return totalPaquetes; }
+    public Paquete[] getPaquetes() { 
+        return paquetes; 
+    }
+    public int getTotalPaquetes() { 
+        return totalPaquetes; 
+    }
 }
