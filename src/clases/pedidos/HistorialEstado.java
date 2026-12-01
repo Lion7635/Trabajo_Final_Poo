@@ -3,7 +3,7 @@ package clases.pedidos;
 import java.time.LocalDateTime;
 
 /**
- * Registro de un cambio de estado del pedido (RF06).
+ * Registro del cambio en el estado del pedido (RF06).
  */
 public class HistorialEstado {
     // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
