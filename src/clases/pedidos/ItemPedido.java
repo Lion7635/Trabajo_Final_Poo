@@ -46,13 +46,14 @@ public abstract class ItemPedido implements Calculable {
     }
 
     // Metros netos (sin merma) de una tela que necesita este ítem
-    public double getMetrosTela(Tela tela) {
+   public double getMetrosTela(Tela tela) {
         double totalMetros = 0;
         DetallePrenda[] prendas = getPrendas();
+        
         if (prendas != null) {
             for (DetallePrenda p : prendas) {
-                if (p != null) {
-                    totalMetros += p.getMetrosTela(tela);
+                if (p != null && p.getTela() == tela) {
+                    totalMetros += p.getModelo().getConsumo(p.getTalla()) * p.getCantidad();
                 }
             }
         }
@@ -61,16 +62,17 @@ public abstract class ItemPedido implements Calculable {
 
     // Cantidad de un insumo que necesita este ítem
     public double getCantidadInsumo(Insumo insumo) {
-        double totalInsumo = 0;
+        double total = 0;
         DetallePrenda[] prendas = getPrendas();
+        
         if (prendas != null) {
             for (DetallePrenda p : prendas) {
                 if (p != null) {
-                    totalInsumo += p.getCantidadInsumo(insumo);
+                    total += p.getModelo().getCantidadInsumo(insumo) * p.getCantidad();
                 }
             }
         }
-        return totalInsumo;
+        return total;
     }
 
     public int getCantidad() {
