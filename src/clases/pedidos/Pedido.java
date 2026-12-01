@@ -13,7 +13,7 @@ import java.time.LocalTime;
 
 /**
  * Pedido de producción (RF05, RF06, RF07).
- * Se compone de un arreglo de ítems (composición) y de un arreglo con el historial de estados.
+ * Se compone de un arreglo de ítems (composición) y de un arreglo con el historial de los estados de este.
  */
 public class Pedido {
 
