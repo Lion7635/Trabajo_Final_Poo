@@ -4,7 +4,7 @@ import clases.inventario.Tela;
 import clases.prendas.ModeloPrenda;
 
 /**
- * Línea de pedido por modelo, color (tela) y talla.
+ * Línea de pedido por el modelo, color (tela) y talla.
  */
 public class DetallePrenda extends ItemPedido {
     // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
