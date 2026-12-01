@@ -8,13 +8,15 @@ import clases.inventario.Tela;
  * Clase abstracta para cada línea del pedido (RF05).
  * Subclases: DetallePrenda, DetalleServicio, DetallePaquete.
  * La factura da un recorrido al arreglo de ítems y llama a sus métodos sin saber de qué tipo son (polimorfismo).
+ * @author [20243804]
  */
 public abstract class ItemPedido implements Calculable {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   # cantidad : int
+    
+    // Atributo protected (representado con # en el diagrama UML)
+    protected int cantidad;
 
     public ItemPedido(int cantidad) {
-        // TODO: inicializar los atributos
+        this.cantidad = cantidad;
     }
 
     public abstract String getTipoItem();          // Prenda, Servicio o Paquete
@@ -31,27 +33,51 @@ public abstract class ItemPedido implements Calculable {
     public abstract boolean incluyeLogo();
 
     public int getTotalPrendas() {
-        // TODO: implementar
-        return 0;
+        int total = 0;
+        DetallePrenda[] prendas = getPrendas();
+        if (prendas != null) {
+            for (DetallePrenda p : prendas) {
+                if (p != null) {
+                    total += p.getCantidad();
+                }
+            }
+        }
+        return total;
     }
 
     // Metros netos (sin merma) de una tela que necesita este ítem
     public double getMetrosTela(Tela tela) {
-        // TODO: implementar
-        return 0;
+        double totalMetros = 0;
+        DetallePrenda[] prendas = getPrendas();
+        if (prendas != null) {
+            for (DetallePrenda p : prendas) {
+                if (p != null) {
+                    totalMetros += p.getMetrosTela(tela);
+                }
+            }
+        }
+        return totalMetros;
     }
 
     // Cantidad de un insumo que necesita este ítem
     public double getCantidadInsumo(Insumo insumo) {
-        // TODO: implementar
-        return 0;
+        double totalInsumo = 0;
+        DetallePrenda[] prendas = getPrendas();
+        if (prendas != null) {
+            for (DetallePrenda p : prendas) {
+                if (p != null) {
+                    totalInsumo += p.getCantidadInsumo(insumo);
+                }
+            }
+        }
+        return totalInsumo;
     }
 
     public int getCantidad() {
-        // TODO: implementar
-        return 0;
+        return this.cantidad;
     }
+    
     public void setCantidad(int cantidad) {
-        // TODO: implementar
+        this.cantidad = cantidad;
     }
 }
