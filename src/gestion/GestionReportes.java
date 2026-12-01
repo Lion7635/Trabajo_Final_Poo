@@ -12,7 +12,7 @@ import java.time.LocalDate;
 
 /**
  * RF08 - Reportes gerenciales. Todo se calcula recorriendo los arreglos de objetos.
- * Cada método devuelve las filas listas para mostrarse en un JTable.
+ * Cada método devuelve las filas todas listas para mostrarse en un JTable.
  */
 public class GestionReportes {
     // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
