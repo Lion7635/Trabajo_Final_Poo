@@ -7,12 +7,13 @@ import utilitario.Validador;
  * RF04 - Gestión de servicios de acabado.
  */
 public class GestionServicios {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - servicios : ServicioAcabado[]
-    //   - totalServicios : int
+
+    private ServicioAcabado[] servicios;
+    private int totalServicios;
 
     public GestionServicios() {
-        // TODO: crear el arreglo y el contador antes de registrar los datos
+        servicios = new ServicioAcabado[50];
+        totalServicios = 0;
 
         // Datos iniciales: se registran al crear la gestión (igual que en los laboratorios)
         // código, nombre, precio por prenda, costo por prenda, ¿es acabado?, ¿lleva logo?
@@ -23,36 +24,81 @@ public class GestionServicios {
     }
 
     public ServicioAcabado buscarPorCodigo(String codigo) {
-        // TODO: implementar
+        for (int i = 0; i < totalServicios; i++) {
+            if (servicios[i].getCodigo().equalsIgnoreCase(codigo)) {
+                return servicios[i];
+            }
+        }
         return null;
     }
 
     private String validarDatos(ServicioAcabado s) {
-        // TODO: implementar
-        return "Pendiente de implementar: validarDatos()";
+        if (Validador.esVacio(s.getCodigo()) || Validador.esVacio(s.getNombre())) {
+            return "Código y nombre son obligatorios.";
+        }
+        if (s.getPrecioPorPrenda() <= 0 || s.getCostoPorPrenda() < 0) {
+            return "El precio por prenda debe ser mayor a 0 y el costo no negativo.";
+        }
+        return null;
     }
 
     public String registrar(ServicioAcabado s) {
-        // TODO: implementar
-        return "Pendiente de implementar: registrar()";
+        String error = validarDatos(s);
+        if (error != null) {
+            return error;
+        }
+        if (totalServicios == servicios.length) {
+            return "No hay espacio para más servicios.";
+        }
+        if (buscarPorCodigo(s.getCodigo()) != null) {
+            return "Ya existe un servicio con el código " + s.getCodigo() + ".";
+        }
+        servicios[totalServicios] = s;
+        totalServicios++;
+        return null;
     }
 
     public String actualizar(ServicioAcabado datos) {
-        // TODO: implementar
-        return "Pendiente de implementar: actualizar()";
+        String error = validarDatos(datos);
+        if (error != null) {
+            return error;
+        }
+        ServicioAcabado s = buscarPorCodigo(datos.getCodigo());
+        if (s == null) {
+            return "No existe un servicio con el código " + datos.getCodigo() + ".";
+        }
+        s.setNombre(datos.getNombre());
+        s.setPrecioPorPrenda(datos.getPrecioPorPrenda());
+        s.setCostoPorPrenda(datos.getCostoPorPrenda());
+        s.setRequiereEtapaAcabado(datos.isRequiereEtapaAcabado());
+        s.setConLogo(datos.isConLogo());
+        return null;
     }
 
     public String eliminar(String codigo, GestionPedidos gestionPedidos, GestionPaquetes gestionPaquetes) {
-        // TODO: implementar
-        return "Pendiente de implementar: eliminar()";
+        for (int i = 0; i < totalServicios; i++) {
+            if (servicios[i].getCodigo().equalsIgnoreCase(codigo)) {
+                if (gestionPaquetes.usaServicio(servicios[i])) {
+                    return "No se puede eliminar: el servicio forma parte de un paquete.";
+                }
+                if (gestionPedidos.usaServicio(servicios[i])) {
+                    return "No se puede eliminar: el servicio está en pedidos.";
+                }
+                for (int j = i; j < totalServicios - 1; j++) {
+                    servicios[j] = servicios[j + 1];
+                }
+                servicios[totalServicios - 1] = null;
+                totalServicios--;
+                return null;
+            }
+        }
+        return "No existe un servicio con el código " + codigo + ".";
     }
 
-    public ServicioAcabado[] getServicios() {
-        // TODO: implementar
-        return new ServicioAcabado[0];
+    public ServicioAcabado[] getServicios() { 
+        return servicios; 
     }
-    public int getTotalServicios() {
-        // TODO: implementar
-        return 0;
+    public int getTotalServicios() { 
+        return totalServicios; 
     }
 }
