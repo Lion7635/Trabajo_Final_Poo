@@ -7,14 +7,16 @@ import clases.personas.Persona;
  * El descuento se calcula de forma polimórfica según el tipo de cliente.
  */
 public abstract class Cliente extends Persona {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - telefono : String
-    //   - correo : String
-    //   - direccion : String
+
+    private String telefono;
+    private String correo;
+    private String direccion;
 
     public Cliente(String documento, String nombres, String telefono, String correo, String direccion) {
-        super(documento, nombres);   // llamada al constructor del padre (ya está hecha)
-        // TODO: inicializar los atributos
+        super(documento, nombres);
+        this.telefono = telefono;
+        this.correo = correo;
+        this.direccion = direccion;
     }
 
     public abstract String getTipo();
@@ -31,41 +33,23 @@ public abstract class Cliente extends Persona {
     public abstract String getBeneficio();
 
     public boolean tieneRuc() {
-        // TODO: implementar
-        return false;
+        return documento.length() == 11;
     }
 
     @Override
     public String getNombreCompleto() {
-        // TODO: implementar
-        return "";
+        return nombres;
     }
 
-    public String getTelefono() {
-        // TODO: implementar
-        return "";
-    }
-    public void setTelefono(String telefono) {
-        // TODO: implementar
-    }
-    public String getCorreo() {
-        // TODO: implementar
-        return "";
-    }
-    public void setCorreo(String correo) {
-        // TODO: implementar
-    }
-    public String getDireccion() {
-        // TODO: implementar
-        return "";
-    }
-    public void setDireccion(String direccion) {
-        // TODO: implementar
-    }
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
 
     @Override
     public String toString() {
-        // TODO: implementar
-        return "";
+        return documento + " - " + nombres;
     }
 }

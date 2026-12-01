@@ -4,29 +4,20 @@ package clases.personas;
  * Clase abstracta base para Empleado y Cliente.
  */
 public abstract class Persona {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   # documento : String
-    //   # nombres : String
+
+    protected String documento;  // DNI (8 dígitos) o RUC (11 dígitos)
+    protected String nombres;
 
     public Persona(String documento, String nombres) {
-        // TODO: inicializar los atributos
+        this.documento = documento;
+        this.nombres = nombres;
     }
 
     // Cada hija decide cómo mostrar su nombre completo
     public abstract String getNombreCompleto();
 
-    public String getDocumento() {
-        // TODO: implementar
-        return "";
-    }
-    public void setDocumento(String documento) {
-        // TODO: implementar
-    }
-    public String getNombres() {
-        // TODO: implementar
-        return "";
-    }
-    public void setNombres(String nombres) {
-        // TODO: implementar
-    }
+    public String getDocumento() { return documento; }
+    public void setDocumento(String documento) { this.documento = documento; }
+    public String getNombres() { return nombres; }
+    public void setNombres(String nombres) { this.nombres = nombres; }
 }

@@ -7,19 +7,17 @@ import java.time.LocalDate;
 public class Boleta extends Comprobante {
 
     public Boleta(String numero, LocalDate fecha, Pedido pedido) {
-        super(numero, fecha, pedido);   // llamada al constructor del padre (ya está hecha)
-        // TODO: inicializar los atributos
+        super(numero, fecha, pedido);
     }
 
     @Override
     public String getTipo() {
-        // TODO: implementar
-        return "";
+        return "Boleta";
     }
 
     @Override
     protected String getDatosCliente() {
-        // TODO: implementar
-        return "";
+        Cliente c = getPedido().getCliente();
+        return "Cliente: " + c.getNombreCompleto() + "\nDocumento: " + c.getDocumento() + "\n";
     }
 }

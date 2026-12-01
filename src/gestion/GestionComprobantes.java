@@ -10,36 +10,40 @@ import java.time.LocalDate;
  * RF07 - Emisión de comprobantes con numeración correlativa por serie.
  */
 public class GestionComprobantes {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - comprobantes : Comprobante[]
-    //   - totalComprobantes : int
-    //   - correlativoBoletas : int
-    //   - correlativoFacturas : int
+
+    private Comprobante[] comprobantes;
+    private int totalComprobantes;
+    private int correlativoBoletas;
+    private int correlativoFacturas;
 
     public GestionComprobantes() {
-        // TODO: inicializar los atributos
+        comprobantes = new Comprobante[300];
+        totalComprobantes = 0;
+        correlativoBoletas = 0;
+        correlativoFacturas = 0;
     }
 
     public Comprobante emitirBoleta(Pedido pedido, LocalDate fecha) {
-        // TODO: implementar
-        return null;
+        correlativoBoletas++;
+        Comprobante c = new Boleta(String.format("B001-%06d", correlativoBoletas), fecha, pedido);
+        guardar(c);
+        return c;
     }
 
     public Comprobante emitirFactura(Pedido pedido, LocalDate fecha, String ruc, String razonSocial) {
-        // TODO: implementar
-        return null;
+        correlativoFacturas++;
+        Comprobante c = new Factura(String.format("F001-%06d", correlativoFacturas), fecha, pedido, ruc, razonSocial);
+        guardar(c);
+        return c;
     }
 
     private void guardar(Comprobante c) {
-        // TODO: implementar
+        if (totalComprobantes < comprobantes.length) {
+            comprobantes[totalComprobantes] = c;
+            totalComprobantes++;
+        }
     }
 
-    public Comprobante[] getComprobantes() {
-        // TODO: implementar
-        return new Comprobante[0];
-    }
-    public int getTotalComprobantes() {
-        // TODO: implementar
-        return 0;
-    }
+    public Comprobante[] getComprobantes() { return comprobantes; }
+    public int getTotalComprobantes() { return totalComprobantes; }
 }
