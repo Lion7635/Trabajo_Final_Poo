@@ -4,38 +4,44 @@ import java.time.LocalDateTime;
 
 /**
  * Registro del cambio en el estado del pedido (RF06).
+ * @author [20243804]
  */
 public class HistorialEstado {
-    // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
-    //   - fechaHora : LocalDateTime
-    //   - estadoAnterior : String
-    //   - estadoNuevo : String
-    //   - usuario : String
-    //   - observacion : String
+    
+    // Atributos definidos en Java
+    private LocalDateTime fechaHora;
+    private String estadoAnterior;
+    private String estadoNuevo;
+    private String usuario;
+    private String observacion;
 
     public HistorialEstado(LocalDateTime fechaHora, String estadoAnterior, String estadoNuevo,
             String usuario, String observacion) {
-        // TODO: inicializar los atributos
+        // Inicialización de atributos
+        this.fechaHora = fechaHora;
+        this.estadoAnterior = estadoAnterior;
+        this.estadoNuevo = estadoNuevo;
+        this.usuario = usuario;
+        this.observacion = observacion;
     }
 
     public LocalDateTime getFechaHora() {
-        // TODO: implementar
-        return null;
+        return this.fechaHora;
     }
+    
     public String getEstadoAnterior() {
-        // TODO: implementar
-        return "";
+        return this.estadoAnterior;
     }
+    
     public String getEstadoNuevo() {
-        // TODO: implementar
-        return "";
+        return this.estadoNuevo;
     }
+    
     public String getUsuario() {
-        // TODO: implementar
-        return "";
+        return this.usuario;
     }
+    
     public String getObservacion() {
-        // TODO: implementar
-        return "";
+        return this.observacion;
     }
 }
