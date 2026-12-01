@@ -1,5 +1,6 @@
 package clases.pedidos;
 
+import clases.prendas.ModeloPrenda;
 import clases.clientes.Cliente;
 import clases.comprobantes.Comprobante;
 import clases.empleados.EjecutivoVentas;
@@ -60,7 +61,7 @@ public class Pedido {
         this.historial = new HistorialEstado[50];
         this.totalHistorial = 0;
         this.defectuososPorTalla = new int[4]; 
-        this.estado = REGISTRADO;
+        this.estado = "Nuevo";   // registrar() lo pasa a Registrado
         this.adelanto = 0.0;
         this.situacionAdelanto = "Pendiente";
     }
@@ -192,18 +193,12 @@ public class Pedido {
     }
 
     public int getPrendasPorTalla(int indiceTalla) {
-        String tallaBuscada = "";
-        if (indiceTalla == 0) tallaBuscada = "S";
-        else if (indiceTalla == 1) tallaBuscada = "M";
-        else if (indiceTalla == 2) tallaBuscada = "L";
-        else if (indiceTalla == 3) tallaBuscada = "XL";
-
         int total = 0;
         for (int i = 0; i < totalItems; i++) {
-            if (items[i] instanceof DetallePrenda) {
-                DetallePrenda prenda = (DetallePrenda) items[i];
-                if (prenda.getTalla().equalsIgnoreCase(tallaBuscada)) {
-                    total += prenda.getCantidad();
+            DetallePrenda[] prendas = items[i].getPrendas();
+            for (int j = 0; j < prendas.length; j++) {
+                if (ModeloPrenda.indiceTalla(prendas[j].getTalla()) == indiceTalla) {
+                    total += prendas[j].getCantidad();
                 }
             }
         }
@@ -220,8 +215,8 @@ public class Pedido {
     }
 
     public void registrarDefectuosos(int[] defectuosos) {
-        if (defectuosos != null && defectuosos.length == 4) {
-            this.defectuososPorTalla = defectuosos;
+        for (int i = 0; i < defectuososPorTalla.length; i++) {
+            defectuososPorTalla[i] += defectuosos[i];
         }
     }
 
