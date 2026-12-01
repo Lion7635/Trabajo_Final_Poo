@@ -4,7 +4,7 @@ import clases.catalogo.Paquete;
 import clases.inventario.Tela;
 
 /**
- * Paquete promocional pedido en una talla y un color.
+ * Paquete de promocion pedido en una talla y color.
  */
 public class DetallePaquete extends ItemPedido {
     // TODO: Atributos. Escríbelos en Java según el diagrama de clases (docs/DiagramaClases_SistemaTextil.vsdx):
