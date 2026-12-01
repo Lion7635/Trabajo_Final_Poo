@@ -10,7 +10,10 @@ public class Insumo extends MateriaPrima {
     
     public Insumo(String codigo, String nombre, String unidad, double stock, double stockMinimo, double costoUnitario) {
         super(codigo, stock, stockMinimo, costoUnitario);   // llamada al constructor del padre (ya está hecha)
-        
+       
+        this.nombre = nombre;
+        this.unidad = unidad;
+    
     }
 
     @Override
